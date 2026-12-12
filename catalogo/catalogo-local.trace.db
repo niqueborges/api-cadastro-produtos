@@ -1,0 +1,6 @@
+2026-12-12 14:06:21.576341-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS produto ([*]"; expected "identifier"; SQL statement:
+CREATE TABLE IF NOT EXISTS produto ( [42001-252]
+2026-12-12 14:07:41.894116-03:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Syntax error in SQL statement "CREATE TABLE IF NOT EXISTS produto ([*]"; expected "identifier"; SQL statement:
+CREATE TABLE IF NOT EXISTS produto ( [42001-252]
