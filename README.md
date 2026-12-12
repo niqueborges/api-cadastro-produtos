@@ -29,3 +29,12 @@ mvn spring-boot:run
 ```
 
 Para detalhes de contrato HTTP, banco de dados e testes de cada projeto, consulte os arquivos em [`docs/`](docs/).
+
+## Testes e CI
+
+- **Testes unitários**:
+  ```bash
+  cd catalogo && ./mvnw test -Dtest=ProdutosTest
+  cd pedidos && ./mvnw test -Dtest=ReservaTest
+  ```
+- **CI (GitHub Actions)**: configurado em [`.github/workflows/ci.yml`](.github/workflows/ci.yml) para rodar os testes unitários em `push` e `pull_request` na `main`.
