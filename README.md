@@ -1,53 +1,31 @@
-# API de Cadastro de Produtos
+# Oficina de Spring Boot — Projetos
 
-Transforme os dados de uma pequena papelaria em um catálogo que continuará disponível depois que o servidor reinicia. Você vai cadastrar um produto por HTTP e conferir o registro em uma lista.
+Repositório com os projetos práticos desenvolvidos durante as aulas da **Oficina de Spring Boot (Modus)**. Até o momento, contém dois projetos independentes:
 
-## Cliente
-O cliente envia dados no formato JSON.
+| Projeto | Pasta | Descrição | Porta | Documentação |
+| :--- | :--- | :--- | :--- | :--- |
+| **001 — Catálogo** | [`catalogo/`](catalogo/) | API de cadastro e listagem de produtos com H2 local | `8080` | [docs/catalogo.md](docs/catalogo.md) |
+| **002 — Pedidos** | [`pedidos/`](pedidos/) | API de pedidos com controle de estoque transacional em PostgreSQL | `8081` | [docs/pedidos.md](docs/pedidos.md) |
 
-## Servidor
-O servidor é baseado em Spring MVC, que valida os campos recebidos.
+## Pré-requisitos
 
-## Banco de Dados
-Os dados são armazenados localmente em um arquivo H2.
+- Java 17+
+- Maven 3.6.3+
+- Docker com Compose v2 (para o projeto `pedidos`)
+- Python 3 (para rodar os scripts `verificar.py`)
 
-## Contrato do Catálogo
+## Execução rápida
 
-### POST /produtos
-Recebe o nome e o preço em centavos e devolve o produto com um UUID.
-
-**Exemplo de Request:**
-```json
-{
-  "nome": "Caderno",
-  "preco": 1290
-}
+### Catálogo
+```bash
+cd catalogo
+mvn spring-boot:run
 ```
 
-**Exemplo de Response:**
-```json
-{
-  "id": "123e4567-e89b-12d3-a456-426614174000",
-  "nome": "Caderno",
-  "preco": 1290
-}
+### Pedidos
+```bash
+cd pedidos
+mvn spring-boot:run
 ```
 
-### GET /produtos
-Lista o catálogo por nome. Um caderno de R$ 12,90 entra como 1290, sem arredondamento decimal.
-
-**Exemplo de Response:**
-```json
-[
-  {
-    "id": "123e4567-e89b-12d3-a456-426614174000",
-    "nome": "Caderno",
-    "preco": 1290
-  },
-  {
-    "id": "456e4567-e89b-12d3-a456-426614174000",
-    "nome": "Lápis",
-    "preco": 50
-  }
-]
-```
+Para detalhes de contrato HTTP, banco de dados e testes de cada projeto, consulte os arquivos em [`docs/`](docs/).
