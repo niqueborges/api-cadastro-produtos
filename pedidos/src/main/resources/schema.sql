@@ -1,0 +1,11 @@
+CREATE TABLE IF NOT EXISTS estoque (
+    sku VARCHAR(32) PRIMARY KEY,
+    saldo INTEGER NOT NULL CHECK (saldo >= 0)
+);
+CREATE TABLE IF NOT EXISTS pedido (
+    id UUID PRIMARY KEY,
+    sku VARCHAR(32) NOT NULL REFERENCES estoque(sku),
+    quantidade INTEGER NOT NULL CHECK (quantidade > 0)
+);
+INSERT INTO estoque VALUES ('CADERNO', 5)
+    ON CONFLICT (sku) DO NOTHING;

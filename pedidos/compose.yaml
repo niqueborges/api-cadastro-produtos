@@ -1,0 +1,14 @@
+services:
+  banco:
+    image: 'postgres:latest'
+    environment:
+      - 'POSTGRES_DB=pedidos'
+      - 'POSTGRES_PASSWORD=modus'
+      - 'POSTGRES_USER=piloto'
+    ports:
+      - '127.0.0.1:55432:5432'
+    volumes:
+      - dados:/var/lib/postgresql/data
+
+volumes:
+  dados: {}
